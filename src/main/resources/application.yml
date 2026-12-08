@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: video-api
+  servlet:
+    multipart:
+      # Videos podem ser grandes; o padrao do Spring (1 MB) recusaria quase tudo.
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+server:
+  port: 8080
+
+fiapx:
+  armazenamento:
+    uploads: ${FIAPX_PASTA_UPLOADS:uploads}
+    outputs: ${FIAPX_PASTA_OUTPUTS:outputs}
+    temp: ${FIAPX_PASTA_TEMP:temp}
+  processamento:
+    # No container o ffmpeg esta no PATH. No Windows, aponte para o ffmpeg.exe se precisar.
+    ffmpeg: ${FIAPX_FFMPEG:ffmpeg}
+    frames-por-segundo: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
